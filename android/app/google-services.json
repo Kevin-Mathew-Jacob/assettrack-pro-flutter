@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "409532259769",
+    "project_id": "assettrack-pro-e38d3",
+    "storage_bucket": "assettrack-pro-e38d3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:409532259769:android:3fc85bf6a2e9abe4eeea68",
+        "android_client_info": {
+          "package_name": "com.example.assettrack_pro"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCFKoVchOnepP4GfSG4ieToKj6eXh_wUvQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
