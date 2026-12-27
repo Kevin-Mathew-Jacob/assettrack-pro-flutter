@@ -1,94 +1,530 @@
 # AssetTrack Pro
 
-**Smart Enterprise IT Asset Lifecycle and Audit Management System**
+### Smart Enterprise IT Asset Lifecycle and Audit Management System
 
-[![Flutter](https://shields.io)](https://flutter.dev)
-[![Dart](https://shields.io)](https://dart.dev)
-[![Firebase](https://shields.io)](https://google.com)
+**AssetTrack Pro** is a Flutter and Firebase application designed to support enterprise IT asset registration, maintenance cost tracking, periodic audit verification and cloud-based reporting.
 
----
+Developed as an individual academic project for the **Mobile Application Development (COMP 30040.2)** module at Middle East College, Oman.
 
-## Project Overview
-
-**AssetTrack Pro** is a cross-platform enterprise IT asset management application built with **Flutter** and **Google Firebase**. Modeled around a fictional enterprise case study—**Oman Infrastructure Technology Services (OITS)**—the application streamlines hardware asset registration, department-level allocation, maintenance cost calculation, and periodic physical audit verification in a centralized cloud database.
-
-> **Case Study Note:** *Oman Infrastructure Technology Services (OITS)* is a fictional organization created solely for academic demonstration and software engineering evaluation. All employee accounts, asset tags, and cost records are simulated test data.
+**Developer:** Kevin Mathew Jacob  
+**Academic Session:** Fall 2026  
+**Technologies:** Flutter, Dart, Firebase Authentication, Cloud Firestore, Git and GitHub
 
 ---
 
-## Business Problem
+## 1. Project Overview
 
-Enterprise IT departments frequently rely on disconnected spreadsheets or manual paper logs to track hardware inventory, maintenance expenses, and periodic audits. This creates four operational risks:
+AssetTrack Pro provides a centralized application for managing IT equipment throughout its operational lifecycle.
 
-1. **Fragmented Inventory Visibility:** Difficulty determining real-time asset availability, department ownership, and total hardware valuation.
-2. **Uncontrolled Edits:** Direct spreadsheet editing leads to accidental overwrites of critical asset tags and purchase records.
-3. **Unlogged Maintenance Costs:** Ad-hoc labor and spare-part calculations are rarely tied back to persistent financial history.
-4. **Inconsistent Audit Trails:** Physical verification dates, hardware conditions, and auditor remarks lack standardized cloud records.
+The application enables authenticated users to:
 
-**AssetTrack Pro** addresses these challenges through authenticated cloud access, read-only-first record inspection, persistent Firestore transactions, and structured audit logging.
+- Register and manage IT assets.
+- Track asset departments and operational status.
+- Calculate and record maintenance expenses.
+- Conduct periodic physical asset verification.
+- View stored asset, maintenance and audit records.
+- Access records through a cloud-connected application.
 
----
+### Case Study Organization
 
-## Features
+**Oman Infrastructure Technology Services (OITS)**
 
-### 1. Employee Authentication & Registration
-* Email/password registration and login powered by **Firebase Authentication**.
-* Employee profile creation in Cloud Firestore (`users/{userId}`) storing full name, department, and work email.
-* Session persistence via `FirebaseAuth.instance.authStateChanges()` and secure sign-out.
+OITS is a fictional enterprise created exclusively for academic demonstration.
 
-### 2. Enterprise Asset Management (CRUD)
-* **Insert:** Register new IT assets with unique asset tags, asset names, assigned departments, purchase costs (in OMR), and statuses (`Available`, `Assigned`, `Maintenance`, `Retired`).
-* **Report View & Search:** Real-time dashboard displaying live KPI summary cards (Total Assets, Available, In Maintenance, and Total Value in OMR) with instant search (by tag, name, or department) and status filtering.
-* **Update (Read-Only First):** Opening an existing asset displays its fields in read-only mode first; clicking **Enable Editing** unlocks fields to prevent accidental modifications.
-* **Delete:** Confirmation prompt prior to permanent deletion from Cloud Firestore.
+The case study represents an organization managing IT assets across departments such as:
 
-### 3. Maintenance Cost Management
-* Calculates service expenses using the standard maintenance formula:
-  `Total Maintenance Cost (OMR) = (Hours Worked × Hourly Rate) + Parts Cost`
-* Saves maintenance transactions to Cloud Firestore (`maintenance` collection) and displays persistent maintenance history.
+- Information Technology
+- Engineering
+- Finance
+- Human Resources
+- Operations
 
-### 4. Periodic Audit Verification
-* Dedicated physical audit workflow (`lib/audit_screen.dart`) allowing staff to select registered assets, pick an audit date, record physical condition (`Good`, `Fair`, `Needs Maintenance`, `Damaged`), assign verification status (`Verified`, `Discrepancy Found`, `Missing`, `Pending Follow-up`), and record auditor remarks.
-* Displays a live **Audit History** feed persisted in Cloud Firestore (`audits` collection).
+**Disclaimer:** AssetTrack Pro is an independent academic project. It is not developed for, affiliated with or deployed at any real organization. All demonstration records are fictional.
 
 ---
 
-## Technology Stack
+## 2. Business Problem
+
+Enterprise IT departments require accurate information about equipment ownership, condition, maintenance history and periodic audit results.
+
+Manual tracking methods can create several challenges.
+
+### Fragmented Asset Information
+
+Asset details maintained across spreadsheets or separate departmental records can make inventory verification difficult.
+
+### Inconsistent Asset Updates
+
+Manual record modifications may introduce incorrect information or accidental changes.
+
+### Unrecorded Maintenance Expenses
+
+Repair costs may not be consistently associated with individual assets.
+
+### Limited Audit Visibility
+
+Periodic physical inspections require structured records of asset condition, verification status and remarks.
+
+### Proposed Solution
+
+AssetTrack Pro addresses these challenges through:
+
+- Authenticated user access.
+- Centralized cloud storage.
+- Structured asset registration.
+- Controlled asset editing and deletion.
+- Maintenance cost calculations.
+- Persistent maintenance records.
+- Audit verification and history.
+- Searchable asset reports.
+
+---
+
+## 3. Application Features
+
+### 3.1 Employee Authentication and Registration
+
+Implemented using Firebase Authentication.
+
+Features include:
+
+- Email/password registration.
+- Employee login.
+- User profile creation.
+- Department information.
+- Input validation.
+- Authentication error messages.
+- Session persistence.
+- Logout.
+
+Employee profile information is stored in:
+
+`users/{userId}`
+
+Firebase Authentication manages user credentials separately from Firestore profile records.
+
+---
+
+### 3.2 IT Asset Management
+
+The application supports Create, Read, Update and Delete operations.
+
+#### Register Asset
+
+Users can register equipment using:
+
+- Asset Tag
+- Asset Name
+- Department
+- Purchase Cost (OMR)
+- Asset Status
+
+Supported asset statuses:
+
+- Available
+- Assigned
+- Maintenance
+- Retired
+
+#### View Assets
+
+Registered assets are displayed using Firestore-backed records.
+
+The dashboard includes:
+
+- Total registered assets.
+- Asset inventory list.
+- Search by asset tag or name.
+- Asset status and purchase cost.
+
+#### Update Asset
+
+Users can select an existing asset and modify permitted fields.
+
+The asset tag is disabled during editing to reduce accidental identifier changes.
+
+#### Delete Asset
+
+Users can delete an asset after confirming the operation.
+
+Changes are stored in Cloud Firestore.
+
+---
+
+### 3.3 Maintenance Management
+
+The Maintenance Management module records service activities associated with registered assets.
+
+Users can:
+
+1. Select an existing asset.
+2. Enter a maintenance description.
+3. Enter hours worked.
+4. Enter hourly labor rate.
+5. Enter parts cost.
+6. Calculate the total maintenance cost.
+7. Save the transaction.
+8. View maintenance history.
+
+#### Maintenance Cost Formula
+
+Total Maintenance Cost = (Hours Worked × Hourly Rate) + Parts Cost
+
+Example:
+
+| Item | Value |
+|---|---:|
+| Hours Worked | 4 |
+| Hourly Rate | 12 OMR |
+| Parts Cost | 15 OMR |
+| **Total Maintenance Cost** | **63 OMR** |
+
+Maintenance records are stored in the Firestore `maintenance` collection.
+
+---
+
+### 3.4 Asset Audit Verification
+
+The Audit Verification module supports periodic inspection of registered IT assets.
+
+Users can:
+
+- Select an existing asset.
+- Choose an audit date.
+- Record the physical condition.
+- Select a verification status.
+- Enter audit remarks.
+- Save the audit result.
+- View previous audit records.
+
+Supported asset conditions:
+
+- Good
+- Needs Repair
+- Damaged
+- Missing
+
+Supported verification statuses:
+
+- Verified
+- Pending
+- Not Verified
+
+Audit records are stored in the Firestore `audits` collection.
+
+---
+
+### 3.5 Asset Reports
+
+The application provides:
+
+- Asset inventory viewing.
+- Total registered asset count.
+- Asset search.
+- Maintenance transaction history.
+- Audit verification history.
+
+Firestore snapshot streams allow the application to display updated records.
+
+---
+
+## 4. Technology Stack
 
 | Component | Technology |
-| :--- | :--- |
-| **Frontend Framework** | Flutter (Dart) |
-| **UI Design System** | Material 3 (`material_ui`) |
-| **Authentication** | Firebase Authentication (Email/Password) |
-| **Cloud Database** | Cloud Firestore (NoSQL real-time database) |
-| **Tested Platforms** | Web (Google Chrome) & Android target configuration |
-| **Version Control** | Git & GitHub |
+|---|---|
+| Frontend Framework | Flutter |
+| Programming Language | Dart |
+| UI Design | Material 3 |
+| Authentication | Firebase Authentication |
+| Cloud Database | Cloud Firestore |
+| Firebase Configuration | FlutterFire CLI |
+| Development Environment | Visual Studio Code |
+| Version Control | Git |
+| Repository Hosting | GitHub |
+| Verified Development Platform | Google Chrome |
+| Configured Mobile Target | Android |
 
 ---
 
-## Firebase Configuration & Security
+## 5. Firebase Architecture
 
-AssetTrack Pro connects to Firebase (`assettrack-pro-e38d3`) via `lib/firebase_options.dart` generated with FlutterFire CLI for **Web** and **Android**.
+AssetTrack Pro uses Firebase services for authentication and persistent data storage.
 
-### Firestore Collections & Security Model
-Data access is enforced at the database layer using **Cloud Firestore Security Rules** with a **user-owned isolation model (`ownerId`)**:
+### Firebase Authentication
 
-* `users/{userId}`: Accessible only to the authenticated employee whose `uid` matches `userId`.
-* `assets/{assetId}`: Stores `ownerId == request.auth.uid`; authenticated users can create, read, update, and delete only their own asset documents, and updates must preserve ownership.
-* `maintenance/{maintenanceId}` & `audits/{auditId}`: Scoped by `ownerId` so maintenance transactions and audit logs remain tied to authenticated employees.
+Provides:
+
+- Account registration.
+- Email/password login.
+- Authentication state monitoring.
+- Logout.
+
+### Cloud Firestore
+
+Stores:
+
+- User profiles.
+- IT asset records.
+- Maintenance transactions.
+- Audit verification records.
+
+### Firebase Project
+
+Project ID:
+
+`assettrack-pro-e38d3`
+
+Firebase configuration is generated through FlutterFire CLI.
+
+The generated configuration file is:
+
+`lib/firebase_options.dart`
 
 ---
 
-## Setup Instructions
+## 6. Firestore Database Structure
+
+### Collection: users
+
+Fields:
+
+- name
+- email
+- department
+- role
+- createdAt
+
+### Collection: assets
+
+Fields:
+
+- ownerId
+- assetTag
+- name
+- department
+- purchaseCost
+- status
+- createdAt
+
+### Collection: maintenance
+
+Fields:
+
+- ownerId
+- assetId
+- assetTag
+- description
+- hoursWorked
+- hourlyRate
+- partsCost
+- totalCost
+- serviceDate
+
+### Collection: audits
+
+Fields:
+
+- ownerId
+- assetId
+- assetTag
+- condition
+- verificationStatus
+- remarks
+- auditDate
+- createdAt
+
+---
+
+## 7. Database Security
+
+Cloud Firestore Security Rules restrict record access based on authenticated user identity.
+
+The application uses a user-owned data model.
+
+- Users access their own profile documents.
+- Asset records are associated with an authenticated owner.
+- Maintenance records contain an owner identifier.
+- Audit records contain an owner identifier.
+- Asset ownership must remain unchanged during updates.
+
+The current implementation is an academic prototype and does not yet provide organization-wide role-based administration.
+
+---
+
+## 8. Project Structure
+
+```text
+assettrack_pro/
+|
+|-- lib/
+|   |-- main.dart
+|   |-- firebase_options.dart
+|   |-- maintenance_screen.dart
+|   |-- audit_screen.dart
+|   |-- firebase_connection_test.dart
+|
+|-- android/
+|-- ios/
+|-- web/
+|-- macos/
+|-- linux/
+|-- windows/
+|-- test/
+|
+|-- pubspec.yaml
+|-- pubspec.lock
+|-- firebase.json
+|-- README.md
+```
+
+### Main Files
+
+**main.dart**
+
+Application initialization, Firebase Authentication, registration, dashboard and asset CRUD.
+
+**maintenance_screen.dart**
+
+Maintenance transactions, cost calculation and maintenance history.
+
+**audit_screen.dart**
+
+Audit verification, condition tracking and audit history.
+
+**firebase_options.dart**
+
+FlutterFire-generated Firebase configuration.
+
+---
+
+## 9. Installation and Setup
 
 ### Prerequisites
-* [Flutter SDK](https://flutter.dev) (`3.50.4` or compatible)
-* [Firebase CLI](https://google.com) & [FlutterFire CLI](https://flutter.dev)
-* Google Chrome (for local web testing)
 
-### Local Installation & Run
+Install:
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com<your-username>/assettrack-pro-flutter.git
-   cd assettrack-pro-flutter
+- Flutter SDK
+- Dart SDK
+- Visual Studio Code or another Flutter-compatible IDE
+- Firebase CLI
+- FlutterFire CLI
+- Google Chrome for web testing
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/Kevin-Mathew-Jacob/assettrack-pro-flutter.git
+```
+
+### Step 2: Open the Project
+
+```bash
+cd assettrack-pro-flutter
+```
+
+### Step 3: Install Dependencies
+
+```bash
+flutter pub get
+```
+
+### Step 4: Configure Firebase
+
+Create or select a Firebase project.
+
+Enable:
+
+- Firebase Authentication with Email/Password.
+- Cloud Firestore.
+
+Configure appropriate Firestore Security Rules.
+
+Run:
+
+```bash
+flutterfire configure --platforms=web,android
+```
+
+Ensure the generated Firebase configuration corresponds to the Firebase project being used.
+
+### Step 5: Run the Application
+
+```bash
+flutter run -d chrome
+```
+
+### Step 6: Analyze the Code
+
+```bash
+flutter analyze
+```
+
+---
+
+## 10. Testing
+
+The application has been developed and tested using Flutter on Google Chrome.
+
+Development testing has included:
+
+- User registration.
+- Firebase login.
+- Asset registration.
+- Asset viewing.
+- Maintenance cost calculation.
+- Maintenance transaction storage.
+- Audit verification storage.
+- Firestore connectivity.
+
+Additional regression testing and Android deployment verification are recommended before production use.
+
+---
+
+## 11. Future Enhancements
+
+Potential improvements include:
+
+- QR code scanning for asset identification.
+- Organization-wide role-based access control.
+- Department-specific dashboards.
+- Exportable PDF and CSV reports.
+- Automated audit reminders.
+- Offline data synchronization.
+- Advanced asset lifecycle analytics.
+- Maintenance scheduling.
+- Asset depreciation calculations.
+
+These are proposed enhancements and are not claimed as implemented features.
+
+---
+
+## 12. Academic Information
+
+**Project:** AssetTrack Pro  
+**Module:** COMP 30040.2 – Mobile Application Development  
+**Institution:** Middle East College, Oman  
+**Academic Session:** Fall 2026  
+**Developer:** Kevin Mathew Jacob  
+**Project Type:** Individual Mini Project
+
+---
+
+## 13. Repository
+
+**GitHub Repository:**
+
+https://github.com/Kevin-Mathew-Jacob/assettrack-pro-flutter
+
+---
+
+## 14. Disclaimer
+
+This repository contains an academic software prototype developed for educational and portfolio purposes.
+
+Oman Infrastructure Technology Services (OITS) is fictional.
+
+The application is not intended for production deployment without additional security testing, access-control improvements and platform validation.
+
+---
+
+**Developed by Kevin Mathew Jacob**
